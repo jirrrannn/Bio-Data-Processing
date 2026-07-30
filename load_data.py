@@ -30,6 +30,7 @@ REQUIRED_COLUMNS = {
 SCHEMA = """
 PRAGMA foreign_keys = ON;
 
+DROP VIEW IF EXISTS cell_frequencies;
 DROP VIEW IF EXISTS sample_cell_counts;
 DROP TABLE IF EXISTS cell_counts;
 DROP TABLE IF EXISTS cell_populations;
@@ -104,6 +105,17 @@ JOIN projects AS p ON p.project_id = su.project_id
 JOIN cell_counts AS cc ON cc.sample_id = s.sample_id
 JOIN cell_populations AS cp ON cp.population_id = cc.population_id
 GROUP BY s.sample_id;
+
+CREATE VIEW cell_frequencies AS
+SELECT
+    cc.sample_id AS sample,
+    SUM(cc.cell_count) OVER (PARTITION BY cc.sample_id) AS total_count,
+    cp.name AS population,
+    cc.cell_count AS count,
+    100.0 * cc.cell_count
+        / SUM(cc.cell_count) OVER (PARTITION BY cc.sample_id) AS percentage
+FROM cell_counts AS cc
+JOIN cell_populations AS cp ON cp.population_id = cc.population_id;
 """
 
 
