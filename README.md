@@ -23,6 +23,18 @@ The output contains the columns `sample`, `total_count`, `population`, `count`,
 and `percentage`. The same results are available in the SQLite
 `cell_frequencies` view for use by later analyses or a dashboard.
 
+## Responder statistical analysis
+
+Compare relative frequencies for melanoma patients receiving miraclib, using
+PBMC samples only:
+
+```bash
+python statistical_analysis.py
+```
+
+The command reports two-sided Mann–Whitney U tests with Benjamini–Hochberg
+multiple-testing correction and creates `cell_frequency_boxplots.svg`.
+
 ## Tests
 
 ```bash
